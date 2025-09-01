@@ -3,6 +3,7 @@ import subprocess
 import urllib3
 import time
 from bs4 import BeautifulSoup
+import banner
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -13,6 +14,8 @@ result = subprocess.run(["python", "generator.py"], capture_output=True, text=Tr
 vouchers = result.stdout.strip().split("\n")
 
 session = requests.Session()
+
+banner.print_banner()
 
 for voucher in vouchers:
     data = {
